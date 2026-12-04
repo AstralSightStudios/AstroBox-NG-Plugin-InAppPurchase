@@ -1,7 +1,7 @@
 [package]
 name = "iap"
 version = "0.1.0"
-description = "App Store In-App Purchase plugin (iOS only)"
+description = "In-App Purchase plugin (iOS StoreKit 2 & Android Google Play Billing)"
 edition = "2021"
 rust-version = "1.77.2"
 exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]

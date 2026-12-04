@@ -11,10 +11,18 @@ pub fn init<R: Runtime, C: DeserializeOwned>(
     Ok(Iap(app.clone()))
 }
 
-/// 非 iOS 平台的空实现，所有调用返回 UnsupportedPlatform
+/// 非移动端平台的空实现
 pub struct Iap<R: Runtime>(#[allow(dead_code)] AppHandle<R>);
 
 impl<R: Runtime> Iap<R> {
+    pub fn get_runtime_info(&self) -> crate::Result<IapRuntimeInfo> {
+        Ok(IapRuntimeInfo {
+            provider: "none".to_string(),
+            available: false,
+            installer_package: None,
+        })
+    }
+
     pub fn get_products(&self, _req: GetProductsRequest) -> crate::Result<GetProductsResponse> {
         Err(Error::UnsupportedPlatform)
     }
