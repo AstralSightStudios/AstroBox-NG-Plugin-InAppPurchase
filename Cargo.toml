@@ -3,14 +3,14 @@ name = "iap"
 version = "0.1.0"
 description = "In-App Purchase plugin (iOS StoreKit 2 & Android Google Play Billing)"
 edition = "2021"
-rust-version = "1.77.2"
+rust-version = "1.92.0"
 exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
 links = "iap"
 
 [dependencies]
-tauri = { version = "2.11.3", default-features = false, features = ["rustls-tls"] }
+tauri = { version = "2.13.1", default-features = false, features = ["rustls-tls"] }
 serde = "1.0"
 thiserror = "2"
 
 [build-dependencies]
-tauri-plugin = { version = "2.6.3", features = ["build"] }
+tauri-plugin = { version = "2.8.1", features = ["build"] }
